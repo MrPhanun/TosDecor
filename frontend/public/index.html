@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#3b150f">
+  <title>Tos Decor · Khmer New Year Decorations</title>
+  <meta name="description" content="Khmer New Year decoration accessories: lanterns, five-colour flags, sand stupa kits, garlands and gifts, delivered across Cambodia.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Moul&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/design.css">
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/shop.css">
+  <link rel="stylesheet" href="/css/print.css">
+  <script>
+    /* theme before first paint, so dark mode never flashes white */
+    try { var t = localStorage.getItem('tos_theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+<a class="sr-only" href="#main">Skip to content</a>
+<div class="garland" aria-hidden="true"></div>
+
+<!-- ============ storefront (guests + clients) ============ -->
+<div id="shopApp" hidden>
+  <header class="shop-head">
+    <div class="shop-bar">
+      <a class="brand" href="#/" aria-label="Home"><span class="brand-mark" id="shopLogo">ត</span><div><strong id="shopName">Tos Decor</strong><small id="shopTag">Khmer New Year decorations</small></div></a>
+      <div class="shop-search" role="search">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input class="input" id="shopQ" type="search" autocomplete="off" aria-label="Search">
+        <div class="suggest" id="suggest" hidden></div>
+      </div>
+      <div class="shop-actions" id="shopActions"></div>
+    </div>
+    <nav class="shop-nav" id="shopNav" aria-label="Categories"></nav>
+  </header>
+  <main class="shop-main" id="shopView" tabindex="-1"></main>
+  <footer class="shop-foot"><div class="inner" id="shopFoot"></div></footer>
+</div>
+
+<!-- ============ staff workspace ============ -->
+<div id="staffApp" class="staff" hidden>
+  <aside class="side" id="side">
+    <a class="brand" href="#/dashboard"><span class="brand-mark" id="staffLogo">ត</span><div><strong id="staffShop">Tos Decor</strong><small>Management system</small></div></a>
+    <nav id="nav" aria-label="Main"></nav>
+    <div class="side-foot">
+      <div class="me"><span class="avatar" id="meAvatar"></span><div style="min-width:0"><div class="me-name" id="meName"></div><div class="me-role" id="meRole"></div></div></div>
+      <button class="btn btn-ghost btn-sm" id="logout" type="button"></button>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <div class="main">
+    <div class="season-strip" id="seasonStrip"></div>
+    <header class="top">
+      <button class="icon-btn burger" id="burger" aria-label="Open menu"></button>
+      <div style="min-width:0"><h1 id="pageTitle"></h1><p id="pageSub"></p></div>
+      <div class="top-right" id="topRight"></div>
+    </header>
+    <main id="staffView" class="view" tabindex="-1"></main>
+  </div>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-card" id="modalCard" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head"><h2 id="modalTitle"></h2><button class="x" id="modalClose" aria-label="Close">&times;</button></div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>

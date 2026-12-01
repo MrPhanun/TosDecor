@@ -1,0 +1,22 @@
+# --- private: never push ---
+**/.env
+**/.env.*
+!**/.env.example
+*CREDENTIALS*
+
+# --- one-off helper (not part of the app) ---
+RENAME-FOLDER-TO-TOS-DECOR.cmd
+
+# --- installed / generated (rebuilt with composer install / npm install) ---
+node_modules/
+backend/vendor/
+backend/storage/app/backups/
+frontend/public/uploads/*
+!frontend/public/uploads/.gitkeep
+
+# --- editor / OS ---
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+*.log

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#3b150f">
+  <title>Sign in · Tos Decor</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Moul&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/design.css">
+  <link rel="stylesheet" href="/css/login.css">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('tos_theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
+</head>
+<body>
+<main class="login">
+  <section class="login-art" aria-hidden="true">
+    <svg viewBox="0 0 600 700" preserveAspectRatio="xMidYMid slice">
+      <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0e09" stop-opacity=".55"/><stop offset=".55" stop-color="#3b150f" stop-opacity="0"/><stop offset="1" stop-color="#c98f2e" stop-opacity=".6"/></linearGradient></defs>
+      
+      <g class="petals" fill="#fff6d6" opacity=".8"><circle cx="80" cy="0" r="5"/><circle cx="220" cy="0" r="4"/><circle cx="360" cy="0" r="6"/><circle cx="520" cy="0" r="4"/><circle cx="440" cy="0" r="5"/></g>
+    </svg>
+    <div class="art-copy"><div class="festive">សួស្តីឆ្នាំថ្មី</div><h1 id="artShop">Tos Decor</h1><p>Khmer New Year decoration accessories — lanterns, five-colour flags, sand stupa kits, offerings and gifts.</p></div>
+  </section>
+
+  <section class="login-panel">
+    <div class="login-top"><a href="/" class="muted">← Back to the shop</a><span class="lang-switch"><button data-lang="km">ខ្មែរ</button><button data-lang="en">EN</button></span></div>
+    <div class="login-card">
+      <div class="alert" id="msg" hidden role="alert"></div>
+
+      <form id="fLogin" class="stack" novalidate>
+        <h2 data-t="Sign in">Sign in</h2>
+        <p class="muted">Customers, sellers, managers and administrators all sign in here — you go straight to your own page.</p>
+        <div class="field"><label for="login">Email or phone</label><input class="input" id="login" autocomplete="username" required></div>
+        <div class="field"><label for="password" data-t="Password">Password</label><div class="pw"><input class="input" id="password" type="password" autocomplete="current-password" required><button type="button" class="btn btn-ghost btn-sm" data-show="password">Show</button></div></div>
+        <div class="inline" style="justify-content:space-between"><label class="check"><input type="checkbox" id="remember" checked> Keep me signed in</label><a href="#forgot" data-go="fForgot">Forgot password?</a></div>
+        <button class="btn btn-primary btn-lg btn-block" data-t="Sign in">Sign in</button>
+        <p class="center">New here? <a href="#register" data-go="fRegister" data-t="Create account">Create account</a></p>
+        <div id="demo" class="demo" hidden><b>Demo accounts (this computer only)</b><div class="chips" style="margin-top:6px"></div></div>
+      </form>
+
+      <form id="f2fa" class="stack" novalidate hidden>
+        <h2>Two-step sign-in</h2><p class="muted">We sent a 6-digit code to <b id="sentTo"></b>.</p>
+        <div class="field"><label for="code2">Code</label><input class="input code" id="code2" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required></div>
+        <button class="btn btn-primary btn-lg btn-block" data-t="Verify">Verify</button><a href="#" data-go="fLogin">← Back</a>
+      </form>
+
+      <form id="fRegister" class="stack" novalidate hidden>
+        <h2 data-t="Create account">Create account</h2>
+        <div class="field"><label for="rName">Full name</label><input class="input" id="rName" autocomplete="name" required><span class="err" id="e_name"></span></div>
+        <div class="field"><label for="rEmail">Email</label><input class="input" id="rEmail" type="email" autocomplete="email" required><span class="err" id="e_email"></span></div>
+        <div class="field"><label for="rPhone">Phone (optional)</label><input class="input" id="rPhone" inputmode="tel" autocomplete="tel" placeholder="012 345 678"><span class="err" id="e_phone"></span></div>
+        <div class="field"><label for="rPw">Password</label><div class="pw"><input class="input" id="rPw" type="password" autocomplete="new-password" required><button type="button" class="btn btn-ghost btn-sm" data-show="rPw">Show</button></div><span class="help" id="pwRules"></span><span class="err" id="e_password"></span></div>
+        <div class="field"><label for="rPw2">Confirm password</label><input class="input" id="rPw2" type="password" autocomplete="new-password" required></div>
+        <div class="field"><label>Send my verification code by</label><div class="chips"><label class="chip"><input type="radio" name="via" value="email" checked> Email</label><label class="chip"><input type="radio" name="via" value="phone"> SMS</label></div></div>
+        <button class="btn btn-primary btn-lg btn-block" data-t="Create account">Create account</button>
+        <p class="center">Already have an account? <a href="#" data-go="fLogin" data-t="Sign in">Sign in</a></p>
+      </form>
+
+      <form id="fVerify" class="stack" novalidate hidden>
+        <h2 data-t="Verify your account">Verify your account</h2><p class="muted">Enter the 6-digit code we sent you. You can shop now and verify later from your profile, but you need to verify before placing an order.</p>
+        <div class="field"><label for="vCode">Code</label><input class="input code" id="vCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required></div>
+        <button class="btn btn-primary btn-lg btn-block" data-t="Verify">Verify</button><button type="button" class="btn btn-ghost btn-block" id="skipVerify">Later — go to the shop</button>
+      </form>
+
+      <form id="fForgot" class="stack" novalidate hidden>
+        <h2>Reset password</h2><p class="muted">Enter your email or phone. We send a 6-digit code.</p>
+        <div class="field"><label for="fLoginId">Email or phone</label><input class="input" id="fLoginId" required></div>
+        <button class="btn btn-primary btn-lg btn-block">Send code</button><a href="#" data-go="fLogin">← Back</a>
+      </form>
+
+      <form id="fReset" class="stack" novalidate hidden>
+        <h2>New password</h2>
+        <div class="field"><label for="rsCode">Code</label><input class="input code" id="rsCode" inputmode="numeric" maxlength="6" required></div>
+        <div class="field"><label for="rsPw">New password</label><input class="input" id="rsPw" type="password" autocomplete="new-password" required><span class="help" id="pwRules2"></span></div>
+        <div class="field"><label for="rsPw2">Confirm password</label><input class="input" id="rsPw2" type="password" autocomplete="new-password" required></div>
+        <button class="btn btn-primary btn-lg btn-block">Change password</button><a href="#" data-go="fLogin">← Back</a>
+      </form>
+    </div>
+  </section>
+</main>
+<script type="module" src="/js/login.js"></script>
+</body>
+</html>

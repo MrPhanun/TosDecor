@@ -1,0 +1,53 @@
+/* Tos Decor — design themes picked by the Administrator (Administration → Design & theme, js/core/design.js).
+   "sangkran" (deep maroon + gold) is the default look defined in base.css; every other theme overrides
+   the frame colours (header, sidebar, banners) and the page colours, separately for light and dark mode.
+   --wash is the frame colour as "R G B" for the soft shades laid over pictures. */
+:root { --wash: 42 14 9; }
+
+/* ---------- Neak Angkor gold: dark bronze + temple gold ---------- */
+:root[data-design="neak"] {
+  --maroon: #1d150d; --maroon-deep: #120c07; --gold: #d9ab4f; --side-ink: #f3e6cc; --side-soft: #bfa57a; --wash: 18 12 7;
+  --bg: #faf6ec; --surface-2: #f3ead6; --surface-3: #e8dbbd; --bar-alt: #dcc9a0; --ink: #231a10; --ink-soft: #6b5a43; --line: #e6d9bd;
+  --brand: #7a5a1c; --brand-strong: #4d3810; --brand-soft: #f3e8cc; --gold-soft: #f6ecd2;
+}
+:root[data-design="neak"][data-theme="dark"] {
+  --bg: #140f09; --surface: #1d160e; --surface-2: #261d12; --surface-3: #322617; --bar-alt: #6e5530; --ink: #f5ecd9; --ink-soft: #c4b08a; --line: #3a2d1a;
+  --brand: #e2b85e; --brand-strong: #f0cb7a; --brand-soft: #3a2c14; --brand-ink: #140f09; --gold-soft: #3d2f16;
+}
+
+/* ---------- Village sunshine: terracotta + sunflower ---------- */
+:root[data-design="cartoon"] {
+  --maroon: #8a3a1c; --maroon-deep: #5e2510; --gold: #f5c04a; --side-ink: #fff1e2; --side-soft: #f2c9a8; --wash: 94 37 16;
+  --bg: #fff8ee; --surface-2: #fdeedb; --surface-3: #f8dfc0; --bar-alt: #f0c99b; --ink: #3a1d0f; --ink-soft: #7d5a45; --line: #f3dcc3;
+  --brand: #b4491f; --brand-strong: #8a3a1c; --brand-soft: #fde6d6; --gold-soft: #fdf0cf;
+}
+:root[data-design="cartoon"][data-theme="dark"] {
+  --bg: #22120a; --surface: #2d180e; --surface-2: #3a1f12; --surface-3: #4a2817; --bar-alt: #8a4d2c; --ink: #fbeee2; --ink-soft: #d3b39d; --line: #4f2c1a;
+  --brand: #f39a64; --brand-strong: #ffb184; --brand-soft: #4d2615; --brand-ink: #22120a; --gold-soft: #4a3515;
+}
+
+/* ---------- Royal indigo: indigo + gold ---------- */
+:root[data-design="royal"] {
+  --maroon: #1f2a5c; --maroon-deep: #141b3d; --gold: #e3b74f; --side-ink: #e8ecfb; --side-soft: #a9b3d9; --wash: 20 27 61;
+  --bg: #f6f7fc; --surface-2: #ebeef9; --surface-3: #dce1f3; --bar-alt: #c4cbe8; --ink: #161b33; --ink-soft: #5a6283; --line: #dfe3f2;
+  --brand: #2d3c85; --brand-strong: #1f2a5c; --brand-soft: #e3e7fa; --gold-soft: #f8eed3;
+}
+:root[data-design="royal"][data-theme="dark"] {
+  --bg: #0f1428; --surface: #161c36; --surface-2: #1d2444; --surface-3: #262e54; --bar-alt: #4c5895; --ink: #eef0fa; --ink-soft: #a9b1d2; --line: #2a3358;
+  --brand: #9fb0f5; --brand-strong: #b9c6ff; --brand-soft: #232c55; --brand-ink: #0f1428; --gold-soft: #3a3318;
+}
+
+/* ---------- Rice-field green: green + gold ---------- */
+:root[data-design="ricefield"] {
+  --maroon: #1f4030; --maroon-deep: #132a1f; --gold: #e2b94f; --side-ink: #e8f4ea; --side-soft: #a6c8b0; --wash: 19 42 31;
+  --bg: #f5faf4; --surface-2: #e8f2e6; --surface-3: #d6e8d4; --bar-alt: #b8d6b6; --ink: #14261b; --ink-soft: #567062; --line: #d9e9d6;
+  --brand: #2b6a48; --brand-strong: #1f4030; --brand-soft: #def0e2; --gold-soft: #f6efd3;
+}
+:root[data-design="ricefield"][data-theme="dark"] {
+  --bg: #0d1912; --surface: #13231a; --surface-2: #192d21; --surface-3: #21392b; --bar-alt: #456f55; --ink: #ecf6ee; --ink-soft: #a6c4b0; --line: #24402f;
+  --brand: #86d4a3; --brand-strong: #a3e6bb; --brand-soft: #1d3a2a; --brand-ink: #0d1912; --gold-soft: #33301a;
+}
+
+/* ---------- decorations the Administrator can switch off ---------- */
+:root[data-divider="none"] .section h2::after, :root[data-divider="none"] .naga-rule, :root[data-divider="none"] .shop-foot::before { display: none; }
+:root[data-garland="off"] .shop-head::after { display: none; }

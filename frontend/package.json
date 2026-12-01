@@ -1,0 +1,13 @@
+{
+  "name": "tos-decor-frontend",
+  "version": "1.0.0",
+  "description": "Khmer New Year Decoration Accessories Management System - web client served by Node.js",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0"
+  }
+}

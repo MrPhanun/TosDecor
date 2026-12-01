@@ -1,0 +1,35 @@
+/* Sign-in page */
+.login { display: grid; grid-template-columns: 1.05fr 1fr; min-height: 100vh; }
+.login-art { position: relative; overflow: hidden; color: #fff; background-color: var(--maroon); background-image: var(--pattern); background-size: 40px 40px; }
+/* the Sangkran painting, warmed to the site's colours and washed into maroon at the top, edge and bottom */
+.login-art::before { content: ""; position: absolute; inset: 0; background: var(--login-scene, url("../img/login-scene.webp")) center 34% / auto 64% no-repeat; filter: sepia(.2) saturate(.95) brightness(.95); -webkit-mask-image: linear-gradient(to bottom, transparent 12.5%, #000 22%, #000 60%, transparent 76%); mask-image: linear-gradient(to bottom, transparent 12.5%, #000 22%, #000 60%, transparent 76%); }
+.login-art::after { content: ""; position: absolute; inset: 0; background:
+  linear-gradient(to bottom, rgb(var(--wash) / .35) 0%, rgb(var(--wash) / 0) 22%, rgb(var(--wash) / 0) 52%, rgb(var(--wash) / .7) 76%, var(--maroon-deep) 100%),
+  linear-gradient(to left, rgb(var(--wash) / .55), transparent 22%),
+  radial-gradient(ellipse at 50% 45%, rgba(232, 185, 92, .16), transparent 60%); }
+.login-art > * { z-index: 1; }
+.login-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.art-copy { position: absolute; left: 40px; right: 40px; bottom: 48px; display: grid; gap: 8px; text-shadow: 0 2px 12px rgba(0,0,0,.35); }
+.art-copy .festive { font-family: var(--font-festive); font-size: 34px; }
+.art-copy h1 { font-size: 30px; }
+.art-copy p { margin: 0; max-width: 46ch; opacity: .95; }
+.lantern { transform-origin: top center; animation: sway 4s ease-in-out infinite; }
+.lantern.l2 { animation-duration: 5s; animation-delay: -1s; }
+@keyframes sway { 50% { transform: rotate(3deg); } }
+.petals circle { animation: fall 9s linear infinite; }
+.petals circle:nth-child(2) { animation-delay: -2s; animation-duration: 11s; }
+.petals circle:nth-child(3) { animation-delay: -5s; }
+.petals circle:nth-child(4) { animation-delay: -7s; animation-duration: 12s; }
+.petals circle:nth-child(5) { animation-delay: -3.5s; }
+@keyframes fall { to { transform: translate(-40px, 720px); } }
+.login-panel { display: flex; flex-direction: column; padding: 20px 16px 40px; background: var(--bg); }
+.login-top { display: flex; justify-content: space-between; align-items: center; max-width: 440px; width: 100%; margin: 0 auto 10px; }
+.login-card { max-width: 440px; width: 100%; margin: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 26px; box-shadow: var(--shadow); }
+.login-card h2 { font-size: 24px; }
+.center { text-align: center; margin: 0; }
+.pw { display: flex; gap: 6px; }
+.code { font-size: 22px; letter-spacing: .4em; text-align: center; }
+.demo { border: 1px dashed var(--line); border-radius: 12px; padding: 10px; font-size: 13px; }
+.chip input { accent-color: var(--brand); }
+#msg { margin-bottom: 14px; }
+@media (max-width: 860px) { .login { grid-template-columns: 1fr; } .login-art { min-height: 220px; } .art-copy { bottom: 20px; left: 20px; } .art-copy .festive { font-size: 24px; } .art-copy h1 { font-size: 22px; } .art-copy p { display: none; } }

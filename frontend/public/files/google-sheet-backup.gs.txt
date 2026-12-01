@@ -1,0 +1,56 @@
+/**
+ * Tos Decor — "Backup to Google Sheet" receiver (Google Apps Script)
+ *
+ * Setup (5 minutes, once):
+ *  1. Create a new Google Sheet (sheets.new). Menu: Extensions → Apps Script.
+ *  2. Delete the sample code, paste this whole file, and change TOKEN below to a long random secret.
+ *  3. Deploy → New deployment → type "Web app".  Execute as: Me.  Who has access: Anyone.  → Deploy, allow access.
+ *  4. Copy the Web app URL (https://script.google.com/macros/s/…/exec).
+ *  5. In the shop: Administrator → Integrations → Google Sheet backup: turn it on, paste the URL and the same TOKEN, Save.
+ *  6. Administrator → Backup & restore → "Backup to Google Sheet".
+ *
+ * Each backup replaces the tabs Orders, Products, Stock and Customers with the current data, and adds one line
+ * to the "Backup log" tab. The shop never sends password hashes, login tokens, 2FA secrets or payment details.
+ * If you change this script later, use Deploy → Manage deployments → Edit → New version (the URL stays the same).
+ */
+const TOKEN = 'change-me-to-a-long-random-secret';
+
+// columns kept as text so leading zeros / + signs are not lost
+const TEXT_COLUMNS = ['Order no', 'SKU', 'Barcode', 'Phone'];
+
+function doPost(e) {
+  try {
+    const data = JSON.parse(e.postData.contents);
+    if (!TOKEN || data.token !== TOKEN) return reply({ ok: false, error: 'wrong token — the token in the shop and in the script must match' });
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const counts = [];
+    Object.keys(data.sheets).forEach(function (name) {
+      const table = data.sheets[name];
+      const sheet = ss.getSheetByName(name) || ss.insertSheet(name);
+      sheet.clear();
+      const width = table.columns.length;
+      const values = [table.columns].concat(table.rows);
+      table.columns.forEach(function (col, i) {
+        if (TEXT_COLUMNS.indexOf(col) >= 0) sheet.getRange(1, i + 1, values.length, 1).setNumberFormat('@');
+      });
+      sheet.getRange(1, 1, values.length, width).setValues(values);
+      sheet.getRange(1, 1, 1, width).setFontWeight('bold').setBackground('#f6e7b0');
+      sheet.setFrozenRows(1);
+      counts.push(name + ': ' + table.rows.length);
+    });
+    const log = ss.getSheetByName('Backup log') || ss.insertSheet('Backup log');
+    if (log.getLastRow() === 0) log.appendRow(['Received', 'Sent by shop at', 'Shop', 'Rows']);
+    log.appendRow([new Date(), data.sent_at, data.shop, counts.join(', ')]);
+    return reply({ ok: true, url: ss.getUrl() });
+  } catch (err) {
+    return reply({ ok: false, error: String(err) });
+  }
+}
+
+function doGet() {
+  return reply({ ok: true, message: 'Tos Decor backup receiver is running. The shop sends data with POST.' });
+}
+
+function reply(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}

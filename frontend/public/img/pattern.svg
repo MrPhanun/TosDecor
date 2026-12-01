@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+  <!-- Tos Decor pattern: four-petal Khmer flower with faint rings, drawn in see-through gold so it suits every theme colour behind it -->
+  <g fill="none" stroke="#d6a24a" stroke-opacity=".06" stroke-width="1">
+    <circle cx="0" cy="0" r="12"/><circle cx="40" cy="0" r="12"/><circle cx="0" cy="40" r="12"/><circle cx="40" cy="40" r="12"/>
+    <circle cx="20" cy="20" r="15.5"/>
+  </g>
+  <g fill="#d6a24a" fill-opacity=".11">
+    <path id="p" d="M20 17.2 C16.4 15.2 15.6 11.2 20 7.4 C24.4 11.2 23.6 15.2 20 17.2Z"/>
+    <use href="#p" transform="rotate(90 20 20)"/>
+    <use href="#p" transform="rotate(180 20 20)"/>
+    <use href="#p" transform="rotate(270 20 20)"/>
+  </g>
+  <circle cx="20" cy="20" r="3.4" fill="none" stroke="#d6a24a" stroke-opacity=".11" stroke-width="1.5"/>
+  <circle cx="20" cy="20" r="1.3" fill="#d6a24a" fill-opacity=".11"/>
+</svg>

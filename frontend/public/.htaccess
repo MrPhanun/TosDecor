@@ -1,0 +1,37 @@
+# Apache (XAMPP / shared hosting): this folder is the web root.
+DirectoryIndex index.html
+Options -Indexes -MultiViews
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# never serve dot-files (.htaccess, .env …)
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+AddType text/javascript .js
+AddType image/svg+xml .svg
+AddDefaultCharset utf-8
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # pass the Bearer token to PHP
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # uploaded files are images only: never run scripts from there
+    RewriteRule ^uploads/.*\.(php\d?|phtml|phar|html?)$ - [F,L,NC]
+
+    # the API goes to Laravel
+    RewriteRule ^api(/.*)?$ laravel.php [L,QSA]
+
+    # /login -> login.html
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME}.html -f
+    RewriteRule ^(.+)$ $1.html [L]
+</IfModule>
