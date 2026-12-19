@@ -28,5 +28,7 @@ app.use('/api', (req, res) => {
   req.pipe(proxyReq);
 });
 
+// let the Tos Decor mobile app (Flutter in Chrome) load product pictures
+app.use((_req, res, next) => { res.setHeader('Access-Control-Allow-Origin', '*'); next(); });
 app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'] }));
 app.listen(PORT, () => console.log(`Tos Decor  ->  http://localhost:${PORT}   (API: ${API.origin})`));
